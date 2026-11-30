@@ -1,0 +1,39 @@
+{% extends "aplicatie_exemplu/base.html" %}
+{% load static %}
+
+{% block titlu %}Coșul tău · Maison Belle{% endblock %}
+
+{% block continut %}
+        <main class="pagina">
+            <h1 class="titlu titlu-pagina">Coșul tău</h1>
+
+            <div class="cos">
+                <ul class="cos-lista">
+                    <li class="cos-rand">
+                        <span class="cos-poza"><img src="{% static 'pics/exemplu1.jpg' %}" alt="Ser Éclat"></span>
+                        <span class="cos-info"><b>Ser Éclat</b><small>30 ml</small></span>
+                        <span class="cos-cant" aria-label="Cantitate">
+                            <button type="button" aria-label="Scade cantitatea">−</button><span>1</span><button type="button" aria-label="Crește cantitatea">+</button>
+                        </span>
+                        <span class="cos-pret">320 lei</span>
+                    </li>
+                    <li class="cos-rand">
+                        <span class="cos-poza"><img src="{% static 'pics/exemplu2.jpg' %}" alt="Cremă Barrier"></span>
+                        <span class="cos-info"><b>Cremă Barrier</b><small>50 ml</small></span>
+                        <span class="cos-cant" aria-label="Cantitate">
+                            <button type="button" aria-label="Scade cantitatea">−</button><span>2</span><button type="button" aria-label="Crește cantitatea">+</button>
+                        </span>
+                        <span class="cos-pret">540 lei</span>
+                    </li>
+                </ul>
+
+                <aside class="cos-sumar">
+                    <div class="sumar-rand"><span>Subtotal</span><span>860 lei</span></div>
+                    <div class="sumar-rand"><span>Livrare</span><span>Gratuită</span></div>
+                    <div class="sumar-rand sumar-total"><span>Total</span><span>860 lei</span></div>
+                    <a class="buton" href="comanda.html">Finalizează comanda</a>
+                    <a class="link-mic" href="skincare.html">Continuă cumpărăturile</a>
+                </aside>
+            </div>
+        </main>
+{% endblock %}

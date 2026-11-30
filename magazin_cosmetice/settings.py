@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.postgres',
     'aplicatie_exemplu.apps.AplicatieExempluConfig'
 ]
 
@@ -64,7 +65,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-               # 'aplicatie_exemplu.context_processors.date_firma',     
+                'aplicatie_exemplu.context_processors.categorii_meniu',     
             ],
         },
     },
@@ -85,18 +86,17 @@ WSGI_APPLICATION = 'magazin_cosmetice.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
-
 DATABASES = {
-    'default': { # cheie care specifică baza de date implicită
-        'ENGINE': 'django.db.backends.postgresql', # motorul de baze de date (specific PostgreSQL)
-        'OPTIONS': { # dicționar cu opțiunile de conectare
-                'options': '-c search_path=django' # schema din cadrul bazei de date (în acest caz, "django")
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'OPTIONS': {
+            'options': '-c search_path=django'
         },
-        'NAME': 'django_magCosmetice',     # un string cu numele bazei de date
-        'USER': 'mariab',      # username-ul pentru conexiunea la baza de date
-        'PASSWORD': '1492',  # parola userului creat în baza de date, cu care ne vom conecta
-        'HOST': 'localhost',  # IP-ul serverului bazei de date (poate fi și localhost)
-        'PORT': '5432',       # portul pentru PostgreSQL (pe care l-ați setat la instalare; portul implicit e 5432
+        'NAME': 'db_cosmetice',
+        'USER': 'mariab',
+        'PASSWORD': '1492',
+        'HOST': 'localhost',
+        'PORT': '5432',
     }
 }
 
@@ -144,11 +144,32 @@ STATIC_URL = 'static/'
 
 MAILERS = {
     'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+        'OPTIONS': {
+            'host': 'smtp.gmail.com',
+            'port': 587,
+            'use_tls': True,
+            'username': 'cireasa.django@gmail.com',  
+            'password': 'uqxtzqdtiyctdgnz',          
+        },
     },
 }
 
+DEFAULT_FROM_EMAIL = 'Da-Boss <cireasa.django@gmail.com>'
 
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+STOC_MIN = 5                 # sub această valoare produsul e „în stoc limitat”
+PROD_PER_PAG = 8             # produse pe pagină (4 pe rând × 2 rânduri)
+NR_PRODUSE_SIMILARE = 4      # K = câte produse apar la „Produse din aceeași categorie”
+# (etichetă afișată, nume exact al categoriei din baza de date) pentru ultimele două taburi
+TABURI_CATEGORII = [("Skincare", "Skincare"), ("Makeup", "Makeup")]
+
+# imaginile încărcate din admin (câmpul „imagine” al produselor)
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+
+

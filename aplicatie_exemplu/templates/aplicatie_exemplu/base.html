@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titlu %}Maison Belle · Magazin de Cosmetice{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/stil.css' %}">
+    <link rel="stylesheet" href="{% static 'css/magazin.css' %}">
+</head>
+<body>
+    <div class="chenar">
+
+        <header class="antet">
+            <nav class="meniu" aria-label="Navigare principală">
+                <a href="{% url 'despre' %}">Despre noi</a>
+                <a href="brands.html">Branduri</a>
+                <a class="logo" href="{% url 'index' %}" aria-label="Maison Belle, pagina principală">
+                    <img src="{% static 'pics/maison-belle-header-transparent.png' %}" alt="Maison Belle, București, est. 2010">
+                </a>
+                <a href="{% url 'produse' %}">Produse</a>
+                <div class="drop">
+                    <button type="button" class="drop-btn" aria-haspopup="true">Categorii</button>
+                    <ul class="sub">
+                        {% for c in categorii_meniu %}
+                        <li>
+                            <a href="{% url 'categorie' c.nume_categorie %}" style="--cat: {{ c.culoare }}">
+                                {% if c.icon %}<i class="{{ c.icon }}" aria-hidden="true"></i>{% endif %}{{ c.nume_categorie }}
+                            </a>
+                        </li>
+                        {% empty %}
+                        <li class="sub-gol">Momentan nu există categorii.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <span class="lichid" aria-hidden="true"></span>
+            </nav>
+
+            <div class="unelte">
+                <a class="icon" href="{% url 'login' %}" aria-label="Contul meu">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1"/><path d="M4.8 20c.6-3.9 3.6-6 7.2-6s6.6 2.1 7.2 6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+                </a>
+                <a class="icon" href="{% url 'cos' %}" aria-label="Coșul de cumpărături">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1.1 11h-10.8z" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+                </a>
+            </div>
+        </header>
+
+        {% block continut %}{% endblock %}
+
+        <footer class="subsol">
+            <div class="subsol-coloane">
+                <nav aria-labelledby="f-magazin">
+                    <h2 id="f-magazin">Magazin</h2>
+                    <ul>
+                        <li><a href="{% url 'produse' %}">Toate produsele</a></li>
+                        <li><a href="{% url 'produse' %}?sectiune=noutati">Noutăți</a></li>
+                        <li><a href="{% url 'produse' %}?sectiune=bestseller">Bestsellers</a></li>
+                        {% for c in categorii_meniu %}
+                        <li><a href="{% url 'categorie' c.nume_categorie %}">{{ c.nume_categorie }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </nav>
+                <nav aria-labelledby="f-ajutor">
+                    <h2 id="f-ajutor">Ajutor</h2>
+                    <ul>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="faq.html">Întrebări frecvente</a></li>
+                        <li><a href="livrare.html">Livrare și retur</a></li>
+                        <li><a href="newsletter.html">Newsletter</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="f-companie">
+                    <h2 id="f-companie">Companie</h2>
+                    <ul>
+                        <li><a href="{% url 'despre' %}">Despre noi</a></li>
+                        <li><a href="termeni.html">Termeni și condiții</a></li>
+                        <li><a href="confidentialitate.html">Confidențialitate</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="subsol-jos">
+                <a class="subsol-logo" href="{% url 'index' %}" aria-label="Maison Belle, pagina principală">
+                    <img src="{% static 'pics/maison-belle-header-transparent.png' %}" alt="Maison Belle, București, est. 2010">
+                </a>
+                <p class="drepturi">© Maison Belle 2026. Toate drepturile rezervate.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+    /* Meniu: linia lichidă care urmărește hover-ul */
+    (function () {
+        var meniu = document.querySelector('.meniu');
+        var lichid = meniu.querySelector('.lichid');
+        var linkuri = meniu.querySelectorAll(':scope > a:not(.logo), :scope > .drop > .drop-btn');
+
+        function muta(a) {
+            var m = meniu.getBoundingClientRect(), r = a.getBoundingClientRect();
+            var st = r.left - m.left, lat = r.width;
+            var prima = !meniu.classList.contains('are-lichid');
+            meniu.classList.add('are-lichid');
+            lichid.style.setProperty('--y', (r.bottom - m.top - 6) + 'px');
+            if (prima) {
+                lichid.style.transition = 'none';
+                lichid.style.left = (st + lat / 2) + 'px'; lichid.style.width = '0px';
+                void lichid.offsetWidth; lichid.style.transition = '';
+            }
+            var vechi = parseFloat(lichid.style.left) + parseFloat(lichid.style.width) / 2;
+            var spreDreapta = (st + lat / 2) > vechi;
+            /* marginea din direcția mișcării pornește prima, cealaltă o urmează: linia se întinde ca un lichid */
+            lichid.style.transitionDelay = spreDreapta ? '0s, .09s' : '.09s, 0s';
+            lichid.style.left = st + 'px';
+            lichid.style.width = lat + 'px';
+        }
+        function ascunde() { meniu.classList.remove('are-lichid'); }
+
+        linkuri.forEach(function (a) {
+            a.addEventListener('mouseenter', function () { muta(a); });
+            a.addEventListener('focus', function () { muta(a); });
+        });
+        meniu.addEventListener('mouseleave', ascunde);
+        meniu.addEventListener('focusout', function (e) { if (!meniu.contains(e.relatedTarget)) ascunde(); });
+    })();
+    </script>
+    {% block scripturi %}{% endblock %}
+</body>
+</html>

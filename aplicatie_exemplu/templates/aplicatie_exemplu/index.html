@@ -1,0 +1,281 @@
+{% extends "aplicatie_exemplu/base.html" %}
+{% load static %}
+
+{% block continut %}
+        <main>
+            <!-- Film scurt, imediat sub antet -->
+            <section class="video-banner" aria-label="Film de prezentare">
+                <video autoplay muted loop playsinline preload="auto">
+                    <source src="{% static 'video/main-page-video.mov' %}" type="video/mp4">
+                    Browserul tău nu suportă elementul video.
+                </video>
+            </section>
+
+            <!-- Titlul care curge litera cu litera -->
+            <section class="motto">
+                <h1 class="motto-titlu" id="motto-titlu">Luxury reimagined.</h1>
+                
+            </section>
+
+            <!-- Logo mare + descrierea brandului, centrate ca grup -->
+            <section class="marca">
+                <img class="marca-logo" src="{% static 'pics/onlyMlogo.png' %}" alt="Maison Belle">
+                <p class="marca-text">
+                    Încă din 2010, Maison Belle face legătura între clienții săi și cele mai rafinate
+                    produse de skincare, alese atent pentru calitatea formulelor, din laborator direct in rutina dumneavoastră. Vă ajutam să transformați un gest zilnic într-un moment 
+                    luxuriant, un răsfăț care se simte încă de la prima atingere.
+                </p>
+            </section>
+
+            <!-- Carusel în semicerc -->
+            <section class="colectie" aria-label="Principiile noastre">
+              <!-- Scena: pozele merg pe un semicerc, iar controlerul stă chiar în centrul arcului -->
+              <div class="scena" id="scena">
+                <div class="carusel" id="carusel" aria-roledescription="carusel">
+                                        <div class="banda">
+                        <figure class="cerc" tabindex="0">
+                            <div class="cerc-img">
+                                <img src="{% static 'pics/exemplu1.jpg' %}" alt="Poză exemplu 1" draggable="false">
+                                <figcaption class="cerc-text">
+                                    <b>Calitate fără compromis</b>
+                                    <span>Fiecare produs din colecție este ales pentru formulele sale rafinate și pentru ingredientele de cea mai înaltă calitate. Alegem ce merită, nu ce este la modă.</span>
+                                </figcaption>
+                            </div>
+                        </figure>
+                        <figure class="cerc" tabindex="0">
+                            <div class="cerc-img">
+                                <img src="{% static 'pics/exemplu2.jpg' %}" alt="Poză exemplu 2" draggable="false">
+                                <figcaption class="cerc-text">
+                                    <b>Eleganță în detaliu</b>
+                                    <span>De la textura unei creme până la greutatea unui flacon, luxul se simte în detalii. Fiecare gest de îngrijire devine o experiență plăcută.</span>
+                                </figcaption>
+                            </div>
+                        </figure>
+                        <figure class="cerc" tabindex="0">
+                            <div class="cerc-img">
+                                <img src="{% static 'pics/exemplu3.jpg' %}" alt="Poză exemplu 3" draggable="false">
+                                <figcaption class="cerc-text">
+                                    <b>Momentul răsfățului</b>
+                                    <span>Îngrijirea pielii poate fi un ritual, nu o obligație. Maison Belle propune clipe de pauză, învăluite în luxul pe care îl meritați.</span>
+                                </figcaption>
+                            </div>
+                        </figure>
+                        <figure class="cerc" tabindex="0">
+                            <div class="cerc-img">
+                                <img src="{% static 'pics/exemplu4.jpg' %}" alt="Poză exemplu 4" draggable="false">
+                                <figcaption class="cerc-text">
+                                    <b>Rafinament și rezultate</b>
+                                    <span>Eleganța nu înlocuiește eficiența. Selectăm tratamente dermatologice avansate, care oferă rezultate vizibile și o experiență de neegalat.</span>
+                                </figcaption>
+                            </div>
+                        </figure>
+                        <figure class="cerc" tabindex="0">
+                            <div class="cerc-img">
+                                <img src="{% static 'pics/exemplu5.jpg' %}" alt="Poză exemplu 5" draggable="false">
+                                <figcaption class="cerc-text">
+                                    <b>Selecție curatoriată</b>
+                                    <span>Fiecare produs din colecție este ales cu grijă, după calitate, eficiență și rafinament. Putem recomanda doar ce am selectat cu exigență.</span>
+                                </figcaption>
+                            </div>
+                        </figure>
+                    </div>
+                </div>
+
+                <!-- Controler: picătura mare + cele 5 cerculețe lichide -->
+                <div class="control" id="control">
+                    <svg class="filtru" width="0" height="0" aria-hidden="true" focusable="false">
+                        <defs>
+                            <filter id="lichid">
+                                <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/>
+                                <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/>
+                            </filter>
+                        </defs>
+                    </svg>
+
+                    <div class="goo" aria-hidden="true">
+                        <span class="blob blob-mare"></span>
+                        <span class="blob blob-mic" style="--a:-68deg"></span>
+                        <span class="blob blob-mic" style="--a:-34deg"></span>
+                        <span class="blob blob-mic" style="--a:0deg"></span>
+                        <span class="blob blob-mic" style="--a:34deg"></span>
+                        <span class="blob blob-mic" style="--a:68deg"></span>
+                    </div>
+
+                    <button type="button" class="picatura" data-dir="1" aria-label="Următorul principiu">
+                        <img src="{% static 'pics/molecule.jpg' %}" alt="" draggable="false">
+                    </button>
+                    <button type="button" class="punct" style="--a:-68deg" data-i="0" aria-label="Ingrediente intenționate"><i></i></button>
+                    <button type="button" class="punct" style="--a:-34deg" data-i="1" aria-label="Branduri atent selectate"><i></i></button>
+                    <button type="button" class="punct" style="--a:0deg" data-i="2" aria-label="Serii mici"><i></i></button>
+                    <button type="button" class="punct" style="--a:34deg" data-i="3" aria-label="Transparență totală"><i></i></button>
+                    <button type="button" class="punct" style="--a:68deg" data-i="4" aria-label="Pielea înaintea tendințelor"><i></i></button>
+                </div>
+              </div>
+            </section>
+        </main>
+{% endblock %}
+
+{% block scripturi %}
+    <script>
+    (function () {
+        var redus = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* ---------- Titlu: literele apar curgând ---------- */
+        var h1 = document.getElementById('motto-titlu');
+        var text = h1.textContent.trim();
+        h1.setAttribute('aria-label', text);
+        h1.textContent = '';
+        var nr = 0;
+        text.split(' ').forEach(function (cuvant, w) {
+            if (w) h1.appendChild(document.createTextNode(' '));
+            var grup = document.createElement('span');
+            grup.className = 'cuv';               /* cuvântul nu se rupe niciodată între rânduri */
+            grup.setAttribute('aria-hidden', 'true');
+            Array.prototype.forEach.call(cuvant, function (ch) {
+                var s = document.createElement('span');
+                s.className = 'lit';
+                s.textContent = ch;
+                s.style.setProperty('--i', nr);
+                s.style.setProperty('--y', (0.28 + Math.sin(nr * 0.85) * 0.22).toFixed(2) + 'em');
+                grup.appendChild(s); nr++;
+            });
+            h1.appendChild(grup);
+        });
+        h1.classList.add('pregatit');
+        if (redus || !('IntersectionObserver' in window)) { h1.classList.add('vizibil'); }
+        else {
+            var obs = new IntersectionObserver(function (e) {
+                if (e[0].isIntersecting) { h1.classList.add('vizibil'); obs.disconnect(); }
+            }, { threshold: 0.6 });
+            obs.observe(h1);
+        }
+
+        /* ---------- Carusel în semicerc ---------- */
+        var radacina = document.getElementById('carusel');
+        var cercuri = Array.prototype.slice.call(radacina.querySelectorAll('.cerc'));
+        var puncte = Array.prototype.slice.call(document.querySelectorAll('.punct'));
+        var N = cercuri.length;
+        var PAS = Math.PI / 5;       /* 36°: unghiul dintre două poze pe semicerc */
+        var PAS2 = Math.PI / 4;      /* 45°: unghiul dintre cerculețele controlerului */
+        var RF = 1.8;                /* raza arcului, în diametre de poză */
+        var scena = document.getElementById('scena');
+        var control = document.getElementById('control');
+        var blobsMici = Array.prototype.slice.call(control.querySelectorAll('.blob-mic'));
+        puncte.sort(function (a, b) { return a.dataset.i - b.dataset.i; });
+        var curent = 2, tinta = 2, trage = false, startX = 0, startTinta = 0, mutat = 0;
+        var D = 0, R = 0, CY = 0, ultim = -1;
+
+        function geometrie() {
+            D = cercuri[0].offsetWidth; R = D * RF;
+            CY = Math.round(R + D / 2 + 14);                 /* centrul arcului = centrul picăturii */
+            scena.style.height = (CY + 84) + 'px';
+            control.style.top = (CY - 160) + 'px';            /* 160px = centrul picăturii în interiorul controlerului */
+        }
+        function infasoara(d) { return ((d + N / 2) % N + N) % N - N / 2; }
+
+        function deseneaza() {
+            cercuri.forEach(function (c, i) {
+                var d = infasoara(i - curent), a = Math.abs(d), th = d * PAS;
+                var x = R * Math.sin(th);
+                var y = CY - R * Math.cos(th) - D / 2;          /* poza urmează un semicerc cu centrul în controler */
+                var s = Math.max(0.6, 1 - a * 0.14);
+                var o = a > 2 ? Math.max(0, 1 - (a - 2) * 2) : 1;
+                c.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + s.toFixed(3) + ')';
+                c.style.opacity = o.toFixed(3);
+                c.style.zIndex = 10 - Math.round(a * 2);
+                c.classList.toggle('centru', a < 0.5);
+                c.tabIndex = o > 0.1 ? 0 : -1;
+            });
+            /* cerculețele controlerului se rotesc în jurul picăturii; cel activ ajunge sus și se leagă lichid de ea */
+            blobsMici.forEach(function (b, k) {
+                var d = infasoara(k - curent), a = Math.abs(d), th = d * PAS2;
+                var c = Math.max(0, 1 - a);
+                var rho = 106 - 14 * c;
+                var vis = a <= 2 ? 1 : Math.max(0, 1 - (a - 2) * 2);
+                var sc = (1 + 0.1 * c) * (0.4 + 0.6 * vis);
+                var t = 'translate(' + (rho * Math.sin(th)).toFixed(1) + 'px,' + (-rho * Math.cos(th)).toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
+                b.style.transform = t; b.style.opacity = vis.toFixed(3);
+                puncte[k].style.transform = t; puncte[k].style.opacity = vis.toFixed(3);
+                puncte[k].style.pointerEvents = vis > 0.5 ? 'auto' : 'none';
+            });
+            var idx = ((Math.round(curent) % N) + N) % N;
+            if (idx !== ultim) {
+                ultim = idx;
+                puncte.forEach(function (p, i) {
+                    var on = i === idx;
+                    p.classList.toggle('activ', on);
+                    p.parentNode.querySelectorAll('.blob-mic')[i].classList.toggle('activ', on);
+                    if (on) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current');
+                });
+            }
+        }
+
+        function bucla() {
+            var delta = tinta - curent;
+            curent += redus ? delta : delta * 0.085;
+            if (Math.abs(delta) < 0.0005) curent = tinta;
+            deseneaza();
+            requestAnimationFrame(bucla);
+        }
+        function mergi(k) { tinta = Math.round(tinta) + k; }
+        function catre(i) { var r = Math.round(tinta); tinta = r + infasoara(i - r); }
+
+        /* tragere cu mouse-ul / degetul */
+        radacina.addEventListener('pointerdown', function (e) {
+            trage = true; mutat = 0; startX = e.clientX; startTinta = tinta;
+            radacina.setPointerCapture(e.pointerId); radacina.classList.add('trage');
+        });
+        radacina.addEventListener('pointermove', function (e) {
+            if (!trage) return;
+            var dx = e.clientX - startX; mutat = Math.max(mutat, Math.abs(dx));
+            tinta = startTinta - dx / (R * PAS);
+        });
+        function elibereaza() {
+            if (!trage) return; trage = false; radacina.classList.remove('trage');
+            tinta = Math.round(tinta);
+        }
+        radacina.addEventListener('pointerup', elibereaza);
+        radacina.addEventListener('pointercancel', elibereaza);
+
+        /* clic: cerc lateral -> vine în centru; cerc central -> text (pentru ecrane tactile) */
+        cercuri.forEach(function (c, i) {
+            c.addEventListener('click', function () {
+                if (mutat > 6) return;
+                var d = infasoara(i - Math.round(tinta));
+                if (d !== 0) catre(i);
+                else c.classList.toggle('deschis');
+            });
+        });
+
+        /* scroll / rotiță: un gest = o poză. Pe verticală, caruselul se rotește până la prima / ultima poză,
+           apoi pagina își continuă scroll-ul (nu rămâi blocat deasupra caruselului). */
+        var ultimaRotita = 0;
+        radacina.addEventListener('wheel', function (e) {
+            var orizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+            var v = orizontal ? e.deltaX : e.deltaY;
+            if (Math.abs(v) < 4) return;
+            var r = Math.round(tinta), idx = ((r % N) + N) % N;
+            if (!orizontal && ((v > 0 && idx === N - 1) || (v < 0 && idx === 0))) return;
+            e.preventDefault();
+            var acum = Date.now();
+            if (acum - ultimaRotita < 420) return;      /* ignoră restul gestului (inerția trackpad-ului) */
+            ultimaRotita = acum;
+            mergi(v > 0 ? 1 : -1);
+        }, { passive: false });
+
+        radacina.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') mergi(1);
+            if (e.key === 'ArrowLeft') mergi(-1);
+        });
+
+        /* controler */
+        puncte.forEach(function (p) {
+            p.addEventListener('click', function () { catre(parseInt(p.dataset.i, 10)); });
+        });
+        document.querySelector('.picatura').addEventListener('click', function () { mergi(1); });
+
+        window.addEventListener('resize', function () { geometrie(); deseneaza(); });
+        geometrie(); deseneaza(); requestAnimationFrame(bucla);
+    })();
+    </script>
+{% endblock %}

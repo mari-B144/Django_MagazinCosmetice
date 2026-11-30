@@ -1,0 +1,130 @@
+{% extends "aplicatie_exemplu/base.html" %}
+{% load static produse_tags %}
+
+{% block titlu %}{{ titlu }} · Maison Belle{% endblock %}
+
+{% block continut %}
+<main class="magazin">
+
+    {# Secțiunile magazinului: punctul de deasupra arată unde ne aflăm #}
+    <nav class="taburi" aria-label="Secțiuni magazin">
+        {% for t in taburi %}
+        <a class="tab{% if t.activ %} activ{% endif %}" href="{{ t.url }}"{% if t.activ %} aria-current="page"{% endif %}>{{ t.eticheta }}</a>
+        {% endfor %}
+    </nav>
+
+    {# Pagina unei categorii: culoare, icon și descriere #}
+    {% if categorie %}
+    <header class="cat-antet" style="--cat: {{ categorie.culoare }}">
+        {% if categorie.icon %}<span class="cat-icon"><i class="{{ categorie.icon }}" aria-hidden="true"></i></span>{% endif %}
+        {% if categorie.descriere %}<p>{{ categorie.descriere }}</p>{% endif %}
+    </header>
+    {% endif %}
+
+    <div class="bara">
+        <details class="meniu-lista meniu-filtre">
+            <summary>Filtrează după etichetă</summary>
+            <div class="panou">
+                {% if taguri_disponibile %}
+                <ul>
+                    {% for t in taguri_disponibile %}
+                    <li>
+                        {% if t in taguri_active %}
+                        <a class="activ" href="{% interogare scoate_tag=t %}">#{{ t }} <span aria-hidden="true">×</span></a>
+                        {% else %}
+                        <a href="{% interogare adauga_tag=t %}">#{{ t }}</a>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="panou-gol">Produsele de aici nu au încă etichete.</p>
+                {% endif %}
+            </div>
+        </details>
+
+        <h1 class="titlu-lista">{{ titlu }}</h1>
+
+        <details class="meniu-lista meniu-sortare">
+            <summary>Sortează</summary>
+            <div class="panou">
+                <ul>
+                    {% for o in optiuni_sortare %}
+                    <li><a{% if o.activ %} class="activ" aria-current="true"{% endif %} href="{% interogare col=o.col sort=o.sort %}">{{ o.eticheta }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </details>
+    </div>
+
+    {# Etichetele active: se scot cu un click pe × #}
+    {% if taguri_active %}
+    <ul class="filtre-active" aria-label="Etichete active">
+        {% for t in taguri_active %}
+        <li><a class="chip" href="{% interogare scoate_tag=t %}" aria-label="Scoate eticheta {{ t }}">#{{ t }} <span aria-hidden="true">×</span></a></li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if pagina.paginator.count %}
+    <p class="interval">Se afișează produsele între {{ pagina.start_index }} și {{ pagina.end_index }} din totalul de {{ pagina.paginator.count }} produse.</p>
+    {% include "aplicatie_exemplu/_paginare.html" %}
+
+    <ul class="grila">
+        {% for p in pagina %}
+        {% with prima=p.categorii.all|first %}
+        <li class="card{% if p.stoc_limitat %} stoc-mic{% endif %}" style="--cat: {{ prima.culoare|default:'#CFD1CD' }}">
+            {% if p.stoc_limitat %}
+            <span class="badge-stoc"><i aria-hidden="true"></i>{% if p.stoc_disponibil == 0 %}Stoc epuizat{% else %}Stoc limitat · {{ p.stoc_disponibil }} buc.{% endif %}</span>
+            {% endif %}
+            <a class="card-plus" href="{{ p.get_absolute_url }}" aria-label="Vezi detalii: {{ p.nume_produs }}">+</a>
+
+            <a class="card-img" href="{{ p.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+                {% if p.imagine %}
+                <img src="{{ p.imagine.url }}" alt="" loading="lazy">
+                {% else %}
+                <img src="{% static 'pics/imagine-indisponibila.svg' %}" alt="" loading="lazy">
+                {% endif %}
+            </a>
+
+            <h2 class="card-nume"><a href="{{ p.get_absolute_url }}">{{ p.nume_produs }}</a></h2>
+            <p class="card-pret">{{ p.pret|floatformat:2 }} lei</p>
+
+            <p class="card-categorii">
+                {% for c in p.categorii.all %}
+                <a class="cat-chip" href="{% url 'categorie' c.nume_categorie %}" style="--cat: {{ c.culoare }}">
+                    {% if c.icon %}<i class="{{ c.icon }}" aria-hidden="true"></i>{% endif %}{{ c.nume_categorie }}
+                </a>
+                {% endfor %}
+            </p>
+
+            <dl class="card-spec">
+                <dt>Brand</dt><dd>{{ p.brand.nume_brand }}</dd>
+                <dt>Gramaj</dt><dd>{{ p.gramaj }} g</dd>
+                <dt>Ambalaj</dt><dd>{{ p.get_tip_impachetare_display }}</dd>
+            </dl>
+
+            {% if p.taguri %}
+            <p class="taguri">
+                {% for t in p.taguri %}
+                <a class="tag{% if t in taguri_active %} activ{% endif %}" href="{% interogare adauga_tag=t %}">{{ t }}</a>
+                {% endfor %}
+            </p>
+            {% endif %}
+        </li>
+        {% endwith %}
+        {% endfor %}
+    </ul>
+
+    {% include "aplicatie_exemplu/_paginare.html" %}
+
+    {% else %}
+    <div class="gol">
+        <p>Niciun produs nu corespunde selecției.</p>
+        {% if taguri_active %}
+        <p><a href="{% interogare tag=None %}">Elimină etichetele active</a></p>
+        {% endif %}
+    </div>
+    {% endif %}
+</main>
+{% endblock %}

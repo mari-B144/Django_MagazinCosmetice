@@ -1,0 +1,16 @@
+{% load produse_tags %}
+{% if pagina.paginator.count %}
+<nav class="paginare" aria-label="Paginare produse">
+    {% if pagina.has_previous %}
+        <a href="{% interogare pagina=pagina.previous_page_number %}" rel="prev">‹ Pagina anterioară</a>
+    {% else %}
+        <span class="inactiv">‹ Pagina anterioară</span>
+    {% endif %}
+    <span class="paginare-nr">pagina {{ pagina.number }} din {{ pagina.paginator.num_pages }}</span>
+    {% if pagina.has_next %}
+        <a href="{% interogare pagina=pagina.next_page_number %}" rel="next">Pagina următoare ›</a>
+    {% else %}
+        <span class="inactiv">Pagina următoare ›</span>
+    {% endif %}
+</nav>
+{% endif %}

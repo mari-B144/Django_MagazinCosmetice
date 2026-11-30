@@ -1,0 +1,26 @@
+{% extends "aplicatie_exemplu/base.html" %}
+
+{% block titlu %}Contul meu · Maison Belle{% endblock %}
+
+{% block continut %}
+        <main class="pagina pagina-ingusta">
+            <h1 class="titlu titlu-pagina">Contul meu</h1>
+            <p class="subtitlu">Autentifică-te pentru a vedea comenzile tale.</p>
+
+            <form class="formular" method="post" action="">
+                {% csrf_token %}
+                <label class="camp">
+                    <span>Email</span>
+                    <input type="email" name="email" autocomplete="email" required>
+                </label>
+                <label class="camp">
+                    <span>Parolă</span>
+                    <input type="password" name="parola" autocomplete="current-password" required>
+                </label>
+                <a class="link-mic" href="parola.html">Ai uitat parola?</a>
+                <button type="submit" class="buton">Autentificare</button>
+            </form>
+
+            <p class="nota">Nu ai cont încă? <a class="subliniat" href="inregistrare.html">Creează un cont</a></p>
+        </main>
+{% endblock %}

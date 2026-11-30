@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Imagine indisponibilă">
+  <rect width="400" height="500" fill="#F4F5F3"/>
+  <g fill="none" stroke="#B9BCB6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- pipeta -->
+    <path d="M186 96h28v44h-28z"/>
+    <path d="M192 96c0-16 4-30 8-30s8 14 8 30"/>
+    <path d="M178 140h44v18h-44z"/>
+    <!-- flacon -->
+    <path d="M168 158h64v18c22 10 34 30 34 58v102c0 12-8 20-20 20H154c-12 0-20-8-20-20V234c0-28 12-48 34-58z"/>
+    <path d="M148 262h104M148 330h104" stroke-dasharray="2 6"/>
+  </g>
+  <text x="200" y="414" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="300" letter-spacing="1.2" fill="#7A7D78">imagine indisponibilă</text>
+</svg>

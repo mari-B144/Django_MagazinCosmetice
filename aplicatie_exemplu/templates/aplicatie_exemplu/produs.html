@@ -1,0 +1,95 @@
+{% extends "aplicatie_exemplu/base.html" %}
+{% load static produse_tags %}
+
+{% block titlu %}{{ produs.nume_produs }} · Maison Belle{% endblock %}
+
+{% block continut %}
+<main class="magazin">
+
+    <nav class="taburi" aria-label="Secțiuni magazin">
+        {% for t in taburi %}
+        <a class="tab" href="{{ t.url }}">{{ t.eticheta }}</a>
+        {% endfor %}
+    </nav>
+
+    <article class="detaliu" style="--cat: {% for c in produs.categorii.all|slice:':1' %}{{ c.culoare }}{% empty %}#CFD1CD{% endfor %}">
+        <div class="detaliu-img">
+            {% if produs.imagine %}
+            <img src="{{ produs.imagine.url }}" alt="{{ produs.nume_produs }}">
+            {% else %}
+            <img src="{% static 'pics/imagine-indisponibila.svg' %}" alt="Imagine indisponibilă">
+            {% endif %}
+        </div>
+
+        <div class="detaliu-text">
+            <p class="detaliu-brand">{{ produs.brand.nume_brand }}</p>
+            <h1>{{ produs.nume_produs }}</h1>
+            <p class="detaliu-pret">{{ produs.pret|floatformat:2 }} lei</p>
+
+            {% if produs.stoc_limitat %}
+            <p class="badge-stoc in-linie"><i aria-hidden="true"></i>{% if produs.stoc_disponibil == 0 %}Stoc epuizat{% else %}Stoc limitat · mai sunt {{ produs.stoc_disponibil }} buc.{% endif %}</p>
+            {% endif %}
+
+            {% if produs.descriere %}<p class="detaliu-descriere">{{ produs.descriere }}</p>{% endif %}
+
+            <p class="card-categorii">
+                {% for c in produs.categorii.all %}
+                <a class="cat-chip" href="{% url 'categorie' c.nume_categorie %}" style="--cat: {{ c.culoare }}">
+                    {% if c.icon %}<i class="{{ c.icon }}" aria-hidden="true"></i>{% endif %}{{ c.nume_categorie }}
+                </a>
+                {% endfor %}
+            </p>
+
+            <dl class="card-spec mare">
+                <dt>Brand</dt><dd>{{ produs.brand.nume_brand }}</dd>
+                <dt>Public țintă</dt><dd>{{ produs.brand.get_categorie_cumparator_display }}</dd>
+                <dt>Gramaj</dt><dd>{{ produs.gramaj }} g</dd>
+                <dt>Ambalaj</dt><dd>{{ produs.get_tip_impachetare_display }}</dd>
+                <dt>Stoc</dt><dd>{{ produs.stoc_disponibil }} buc.</dd>
+                {% for sp in specificatii %}
+                {% if sp.factor_protectie %}<dt>Factor de protecție</dt><dd>SPF {{ sp.factor_protectie }}</dd>{% endif %}
+                {% if sp.nuanta %}<dt>Nuanță</dt><dd>{{ sp.nuanta }}</dd>{% endif %}
+                {% endfor %}
+                {% if produs.este_noutate %}<dt>Statut</dt><dd>Noutate</dd>{% endif %}
+                {% if produs.este_bestseller %}<dt>Statut</dt><dd>Bestseller</dd>{% endif %}
+            </dl>
+
+            {% if ingrediente %}
+            <section class="detaliu-sectiune">
+                <h2>Ingrediente</h2>
+                <p>{{ ingrediente|join:", " }}</p>
+            </section>
+            {% endif %}
+
+            {% if produs.taguri %}
+            <p class="taguri">
+                {% for t in produs.taguri %}
+                <a class="tag" href="{% url 'produse' %}?tag={{ t|urlencode }}">{{ t }}</a>
+                {% endfor %}
+            </p>
+            {% endif %}
+        </div>
+    </article>
+
+    {% if similare %}
+    <section class="similare" aria-labelledby="titlu-similare">
+        <h2 id="titlu-similare">Produse din aceeași categorie</h2>
+        <ul class="grila">
+            {% for s in similare %}
+            <li class="card mic">
+                <a class="card-img" href="{{ s.get_absolute_url }}">
+                    {% if s.imagine %}
+                    <img src="{{ s.imagine.url }}" alt="{{ s.nume_produs }}" loading="lazy">
+                    {% else %}
+                    <img src="{% static 'pics/imagine-indisponibila.svg' %}" alt="Imagine indisponibilă" loading="lazy">
+                    {% endif %}
+                </a>
+                <h3 class="card-nume"><a href="{{ s.get_absolute_url }}">{{ s.nume_produs }}</a></h3>
+                <p class="card-pret"><a href="{{ s.get_absolute_url }}">{{ s.pret|floatformat:2 }} lei</a></p>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+</main>
+{% endblock %}

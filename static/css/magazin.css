@@ -1,0 +1,328 @@
+/* Maison Belle · magazin: meniul de categorii, pagina de produse, pagina unui produs.
+   Folosește variabilele din stil.css (--coaja, --contur, --text, --text-estompat, --margine). */
+
+/* ---------- Meniu: secțiunea "Categorii" cu subopțiuni ---------- */
+.drop { position: relative; }
+.drop-btn {
+    position: relative;
+    padding: 8px 2px;
+    font: inherit;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+.drop-btn::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 6px;
+    height: 1px;
+    background: var(--text);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .4s ease;
+}
+.meniu:not(.are-lichid) .drop-btn:hover::after { transform: scaleX(1); }
+.meniu.are-lichid .drop-btn::after { display: none; }
+
+.sub {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    z-index: 30;
+    min-width: 210px;
+    margin: 4px 0 0;
+    padding: 10px 0;
+    list-style: none;
+    background: var(--pagina);
+    border: 1px solid var(--contur);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -6px);
+    transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+}
+.drop:hover .sub,
+.drop:focus-within .sub {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition-delay: 0s;
+}
+.meniu .sub a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+.meniu .sub a::after { display: none !important; }
+.meniu .sub a:hover { background: var(--coaja); }
+.sub i { width: 1.1em; text-align: center; color: var(--cat, var(--text)); }
+.sub-gol { padding: 9px 20px; font-size: 0.78rem; color: var(--text-estompat); }
+
+/* ---------- Pagina de produse ---------- */
+.magazin { padding: clamp(8px, 2vw, 24px) var(--margine) clamp(56px, 8vw, 110px); }
+
+/* Secțiunile (New, Bestsellers, Skincare, Makeup): punctul de deasupra arată unde ne aflăm */
+.taburi {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px clamp(26px, 6vw, 80px);
+    padding-top: 6px;
+}
+.tab {
+    position: relative;
+    padding: 18px 2px 8px;
+    font-size: 0.95rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    color: var(--text-estompat);
+    transition: color .3s ease;
+}
+.tab::before {
+    content: '';
+    position: absolute;
+    top: 4px; left: 50%;
+    width: 5px; height: 5px;
+    margin-left: -2.5px;
+    border-radius: 50%;
+    background: var(--text);
+    transform: scale(0);
+    transition: transform .35s cubic-bezier(.65, .05, .2, 1);
+}
+.tab:hover { color: var(--text); }
+.tab:hover::before { transform: scale(.6); }
+.tab.activ { color: var(--text); font-weight: 400; }
+.tab.activ::before { transform: scale(1); }
+
+/* Antetul unei categorii */
+.cat-antet {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    margin-top: clamp(24px, 4vw, 44px);
+    padding: clamp(22px, 3.5vw, 40px) 20px;
+    text-align: center;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--cat) 20%, transparent), transparent);
+    border-top: 1px solid var(--cat);
+}
+.cat-icon {
+    display: grid; place-items: center;
+    width: 52px; height: 52px;
+    font-size: 1.15rem;
+    color: var(--text);
+    background: color-mix(in srgb, var(--cat) 32%, white);
+    border-radius: 50%;
+}
+.cat-antet p { max-width: 58ch; margin: 0; font-size: 0.9rem; line-height: 1.7; font-weight: 300; }
+
+/* Bara cu "Filtrează", titlul și "Sortează" */
+.bara {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    margin-top: clamp(30px, 5vw, 62px);
+}
+.titlu-lista { margin: 0; font-size: clamp(1.1rem, 2vw, 1.45rem); font-weight: 300; letter-spacing: 0.01em; text-align: center; }
+
+.meniu-lista { position: relative; font-size: 0.82rem; letter-spacing: 0.04em; }
+.meniu-sortare { justify-self: end; }
+.meniu-lista summary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 0;
+    list-style: none;
+    cursor: pointer;
+}
+.meniu-lista summary::-webkit-details-marker { display: none; }
+.meniu-lista summary::after {
+    content: '';
+    width: 5px; height: 5px;
+    border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform .3s ease;
+}
+.meniu-lista[open] summary::after { transform: translateY(1px) rotate(225deg); }
+.panou {
+    position: absolute;
+    top: 100%;
+    z-index: 20;
+    min-width: 220px;
+    max-width: 320px;
+    padding: 10px 0;
+    background: var(--pagina);
+    border: 1px solid var(--contur);
+}
+.meniu-sortare .panou { right: 0; }
+.meniu-filtre .panou { left: 0; }
+.panou ul { margin: 0; padding: 0; list-style: none; }
+.panou a { display: block; padding: 8px 20px; color: var(--text-estompat); }
+.panou a:hover, .panou a.activ { color: var(--text); background: var(--coaja); }
+.panou a.activ { font-weight: 400; }
+.panou-gol { margin: 0; padding: 8px 20px; color: var(--text-estompat); }
+
+/* Etichetele active, ca butonașe cu ×  */
+.filtre-active {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    margin: 22px 0 0; padding: 0; list-style: none;
+}
+.chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px;
+    font-size: 0.76rem;
+    background: var(--pagina);
+    border: 1px solid var(--text);
+    border-radius: 999px;
+    transition: background .25s ease, color .25s ease;
+}
+.chip span { font-size: 1rem; line-height: 1; }
+.chip:hover { background: var(--text); color: var(--pagina); }
+
+/* Interval și paginare */
+.interval { margin: clamp(26px, 4vw, 44px) 0 6px; text-align: center; font-size: 0.8rem; color: var(--text-estompat); }
+.paginare {
+    display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
+    gap: 8px clamp(18px, 4vw, 44px);
+    margin: 8px 0 clamp(24px, 4vw, 40px);
+    font-size: 0.8rem; letter-spacing: 0.03em;
+}
+.paginare a { border-bottom: 1px solid transparent; transition: border-color .3s ease; }
+.paginare a:hover { border-bottom-color: var(--text); }
+.paginare .inactiv { color: rgba(0, 0, 0, 0.28); }
+.paginare-nr { color: var(--text-estompat); }
+.grila + .paginare { margin-top: clamp(30px, 5vw, 56px); margin-bottom: 0; }
+
+/* Grila de produse */
+.grila {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(18px, 2.6vw, 38px) clamp(14px, 2vw, 30px);
+    margin: 0; padding: 0; list-style: none;
+}
+@media (max-width: 1000px) { .grila { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .grila { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 440px) { .grila { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) { .bara { grid-template-columns: 1fr 1fr; } .titlu-lista { grid-column: 1 / -1; order: -1; } }
+
+.card {
+    position: relative;
+    display: flex; flex-direction: column;
+    padding: 16px 16px 20px;
+    background: var(--pagina);
+    border: 1px solid var(--contur);
+    border-top: 2px solid var(--cat, var(--contur));
+    transition: border-color .3s ease, box-shadow .3s ease;
+}
+.card:hover { box-shadow: 0 14px 34px -22px rgba(0, 0, 0, 0.35); }
+.card.stoc-mic { border-color: rgba(176, 42, 42, 0.5); border-top-color: rgb(176, 42, 42); }
+
+.card-img {
+    display: grid; place-items: center;
+    aspect-ratio: 4 / 5;
+    margin: 18px 0 14px;
+    overflow: hidden;
+}
+.card-img img { width: 82%; height: 100%; object-fit: contain; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.card:hover .card-img img { transform: scale(1.04); }
+
+.card-plus {
+    position: absolute; top: 8px; right: 12px;
+    display: grid; place-items: center;
+    width: 30px; height: 30px;
+    font-size: 1.5rem; font-weight: 200; line-height: 1;
+    transition: transform .35s ease;
+}
+.card-plus:hover { transform: rotate(90deg); }
+
+.card-nume { margin: 0; font-size: 0.86rem; font-weight: 400; line-height: 1.4; text-align: center; }
+.card-nume a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.card-pret { margin: 6px 0 0; text-align: center; font-size: 0.8rem; color: var(--text-estompat); }
+
+.card-categorii { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 14px 0 0; }
+.cat-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px 3px 8px;
+    font-size: 0.7rem; letter-spacing: 0.03em;
+    background: color-mix(in srgb, var(--cat, #CFD1CD) 16%, white);
+    border: 1px solid color-mix(in srgb, var(--cat, #CFD1CD) 55%, white);
+    border-radius: 999px;
+    transition: background .25s ease;
+}
+.cat-chip i { color: var(--cat); }
+.cat-chip:hover { background: color-mix(in srgb, var(--cat, #CFD1CD) 34%, white); }
+
+.card-spec {
+    display: grid; grid-template-columns: auto 1fr; gap: 5px 14px;
+    margin: 14px 0 0; padding-top: 12px;
+    font-size: 0.72rem;
+    border-top: 1px solid var(--contur);
+}
+.card-spec dt { color: var(--text-estompat); }
+.card-spec dd { margin: 0; text-align: right; }
+
+.taguri { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 14px 0 0; }
+.tag { font-size: 0.7rem; color: var(--text-estompat); border-bottom: 1px dotted rgba(0, 0, 0, 0.4); }
+.tag::before { content: '#'; }
+.tag:hover, .tag.activ { color: var(--text); border-bottom-style: solid; }
+.tag.activ { font-weight: 500; }
+
+/* Stoc limitat: text roșu + chenar roșu + punct care pulsează */
+.badge-stoc {
+    position: absolute; top: 12px; left: 12px;
+    display: inline-flex; align-items: center; gap: 7px;
+    margin: 0;
+    padding: 3px 10px;
+    font-size: 0.66rem; letter-spacing: 0.03em;
+    color: #8f1f1f;
+    background: #fff;
+    border: 1px solid rgba(176, 42, 42, 0.55);
+    border-radius: 999px;
+}
+.badge-stoc i { width: 6px; height: 6px; border-radius: 50%; background: #b02a2a; animation: puls 1.8s ease-in-out infinite; }
+.badge-stoc.in-linie { position: static; align-self: start; width: fit-content; margin: 14px 0 0; }
+@keyframes puls { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+@media (prefers-reduced-motion: reduce) { .badge-stoc i { animation: none; } .card-img img, .card-plus, .tab::before { transition: none; } }
+
+.gol { padding: clamp(40px, 8vw, 100px) 0; text-align: center; color: var(--text-estompat); }
+.gol a { color: var(--text); border-bottom: 1px solid var(--text); }
+
+/* ---------- Pagina unui produs ---------- */
+.detaliu {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(26px, 5vw, 84px);
+    margin-top: clamp(28px, 4vw, 54px);
+    align-items: start;
+}
+@media (max-width: 820px) { .detaliu { grid-template-columns: minmax(0, 1fr); } }
+.detaliu-img {
+    display: grid; place-items: center;
+    aspect-ratio: 1 / 1;
+    background: var(--pagina);
+    border: 1px solid var(--contur);
+    border-top: 2px solid var(--cat, var(--contur));
+}
+.detaliu-img img { width: 78%; height: 88%; object-fit: contain; }
+.detaliu-text { display: flex; flex-direction: column; }
+.detaliu-brand { margin: 0 0 10px; font-size: 0.78rem; letter-spacing: 0.05em; color: var(--text-estompat); }
+.detaliu-text h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 200; letter-spacing: -0.02em; line-height: 1.15; }
+.detaliu-pret { margin: 14px 0 0; font-size: 1.1rem; }
+.detaliu-descriere { max-width: 60ch; margin: 22px 0 0; font-size: 0.9rem; line-height: 1.75; font-weight: 300; }
+.detaliu-text .card-categorii { justify-content: flex-start; margin-top: 22px; }
+.card-spec.mare { max-width: 440px; font-size: 0.8rem; margin-top: 24px; }
+.detaliu-sectiune { margin-top: 26px; }
+.detaliu-sectiune h2 { margin: 0 0 8px; font-size: 0.78rem; font-weight: 400; letter-spacing: 0.04em; color: var(--text-estompat); }
+.detaliu-sectiune p { margin: 0; max-width: 60ch; font-size: 0.84rem; line-height: 1.7; font-weight: 300; }
+.detaliu-text .taguri { margin-top: 24px; }
+
+.similare { margin-top: clamp(56px, 8vw, 110px); padding-top: clamp(28px, 4vw, 48px); border-top: 1px solid var(--contur); }
+.similare h2 { margin: 0 0 clamp(20px, 3vw, 34px); font-size: clamp(1.05rem, 1.8vw, 1.3rem); font-weight: 300; text-align: center; }
+.card.mic .card-img { margin-top: 4px; }
+
+.pagina .buton.mic { display: inline-block; width: auto; padding: 14px 36px; }

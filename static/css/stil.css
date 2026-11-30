@@ -1,107 +1,396 @@
-/* Importăm un font caligrafic elegant de pe Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap');
-/* Stiluri generale pentru pagină */
+/* Maison Belle — laborator de skincare, high end
+   O singură familie (Inter, greutăți ușoare), aproape de grotescul din logo. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&display=swap');
 
-
-/* Titlul principal (H1) - Mare, caligrafic și centrat */
-
-
-/* Paragrafele și textul din body */
-p {
-    text-align: center;
-    font-size: 1.25rem;
-    color: rgb(236, 150, 204);             /* O nuanță mai blândă de baby pink pentru corpul textului */
-    max-width: 700px;
-    margin: 0 auto;            /* Centrarea blocului de text */
-    line-height: 1.8;
+:root {
+    --coaja: #F1F2EF;        /* alb eggshell, ton rece */
+    --pagina: #E3E3E3;       /* în afara chenarului */
+    --contur: #E3E3E3;       /* marginea chenarului și liniile fine */
+    --blob: #E3E3E3;         /* cerculețele lichide ale controlerului */
+    --text: #000000;
+    --text-estompat: rgba(0, 0, 0, 0.58);
+    --sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    --cerc: clamp(170px, 21vw, 290px);
+    --margine: clamp(20px, 4vw, 64px);
 }
+
+*, *::before, *::after { box-sizing: border-box; }
 
 body {
-    margin: 0;   /* scoate marginea albă/albastră din jurul video-ului */
+    margin: 0;
+    background: var(--pagina);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+h1, h2, p, ul, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+:focus-visible { outline: 1px solid var(--text); outline-offset: 4px; }
+
+/* ---------- Chenarul ---------- */
+.chenar {
+    max-width: 1320px;
+    margin: clamp(10px, 2vw, 28px);
+    background: var(--coaja);
+    border: 1px solid var(--contur);
+    overflow: hidden;
+}
+@media (min-width: 1380px) { .chenar { margin-inline: auto; } }
+
+/* ---------- Antet: meniu pe ambele părți ale logo-ului ---------- */
+.antet {
+    position: relative;
+    padding: clamp(6px, 1vw, 14px) var(--margine);
 }
 
-.bloc-video {
+.meniu {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr auto 1fr 1fr;
+    align-items: center;
+    justify-items: center;
+}
+.meniu a:not(.logo) {
+    position: relative;
+    padding: 8px 2px;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+}
+.logo { padding: 0 clamp(14px, 3.5vw, 56px); }
+.logo img {
+    display: block;
+    height: clamp(120px, 13vw, 180px);   /* era clamp(84px, 9vw, 124px) */
+    width: auto;
+}
+
+.unelte {
+    position: absolute;
+    top: 6px;       /* era clamp(12px, 1.6vw, 22px) */
+    right: 6px;     /* era calc(var(--margine) - 8px) */
+    display: flex;
+    gap: 6px;
+}
+
+.icon {
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    transition: background .3s ease;
+}
+.icon svg { width: 22px; height: 22px; }
+.icon:hover { background: rgba(0, 0, 0, 0.05); }
+
+/* Linia lichidă: se întinde și curge de la un link la altul */
+.lichid {
+    position: absolute;
+    top: 0; left: 0;
+    height: 1px; width: 0;
+    background: var(--text);
+    transform: translateY(var(--y, 40px));
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        left .55s cubic-bezier(.65, .05, .2, 1),
+        width .55s cubic-bezier(.65, .05, .2, 1),
+        opacity .3s ease;
+}
+.meniu.are-lichid .lichid { opacity: 1; }
+
+/* Fără JavaScript: subliniere simplă la hover */
+.meniu a:not(.logo)::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 6px;
+    height: 1px;
+    background: var(--text);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .4s ease;
+}
+.meniu:not(.are-lichid) a:not(.logo):hover::after { transform: scaleX(1); }
+.meniu.are-lichid a:not(.logo)::after { display: none; }
+
+/* ---------- Film ---------- */
+.video-banner {
     position: relative;
     width: 100%;
-    aspect-ratio: 3024 / 1666;   /* proporțiile reale ale video-ului */
+    aspect-ratio: 2 / 1;          /* schimbă proporția aici dacă filmul tău are alta */
+    max-height: 80vh;
+    background: var(--contur);
     overflow: hidden;
-    display: flex;               /* centrează textul pe verticală și orizontală */
+}
+.video-banner video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- Titlul care curge ---------- */
+.motto { padding: clamp(24px, 3.5vw, 48px) 20px clamp(20px, 3vw, 40px); text-align: center; }
+.motto-titlu {
+    font-weight: 200;
+    font-size: clamp(1.6rem, 3.6vw, 3rem);   /* era clamp(2.6rem, 8.6vw, 7.6rem) */
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+.cuv { display: inline-block; white-space: nowrap; }
+.lit { display: inline-block; }
+.motto-titlu.pregatit .lit {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translate(-0.18em, var(--y, 0.3em));
+}
+.motto-titlu.vizibil .lit {
+    animation: curge 1.5s cubic-bezier(.2, .8, .2, 1) both;
+    animation-delay: calc(var(--i) * 60ms);
+}
+@keyframes curge {
+    0%   { opacity: 0; filter: blur(14px); transform: translate(-0.18em, var(--y, 0.3em)); }
+    55%  { opacity: 1; }
+    100% { opacity: 1; filter: blur(0); transform: none; }
+}
+
+/* ---------- Logo mare + descriere ---------- */
+.marca {
+    display: flex;
     align-items: center;
     justify-content: center;
+    gap: clamp(28px, 5vw, 80px);
+    padding: 0 var(--margine) clamp(20px, 3vw, 40px);   /* era clamp(64px, 9vw, 130px) */
+}
+.marca-logo { width: clamp(200px, 32vw, 440px); height: auto; flex: none; }
+.marca-text {
+    max-width: 34ch;
+    padding-left: clamp(24px, 4vw, 64px);
+    border-left: 1px solid var(--contur);
+    font-size: clamp(0.92rem, 1.2vw, 1.05rem);
+    line-height: 1.8;
+}
+@media (max-width: 760px) {
+    .marca { flex-direction: column; text-align: center; }
+    .marca-text { padding-left: 0; border-left: 0; padding-top: 24px; border-top: 1px solid var(--contur); }
 }
 
-.video-fundal {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
-}
+/* ---------- Carusel în semicerc ---------- */
+.colectie { border-top: 1px solid var(--contur); padding: clamp(48px, 7vw, 96px) 0 clamp(48px, 7vw, 90px); }
 
-/* Voal ultramarin peste video, ca roz-ul să se vadă pe fundalul deschis */
-.voal {
+.carusel {
     position: absolute;
     inset: 0;
-    background: linear-gradient(rgba(18, 10, 143, 0.55), rgba(18, 10, 143, 0.35));
-    z-index: 1;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
 }
+.carusel.trage { cursor: grabbing; }
+.banda { position: absolute; inset: 0; }
 
-/* Tot conținutul de peste video, centrat */
-.hero {
+.cerc {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: var(--cerc);
+    height: var(--cerc);
+    margin-left: calc(var(--cerc) / -2);
+    will-change: transform;
+    outline: none;
+}
+.cerc-img {
     position: relative;
-    z-index: 2;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: clamp(10px, 2vw, 28px);
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--contur);
+    transition: transform .7s cubic-bezier(.2, .8, .2, 1);
+}
+.cerc-img img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+
+/* Textul mai lung, în interiorul cercului */
+.cerc-text {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px;
+    padding: 17%;
+    text-align: center;
+    background: rgba(241, 242, 239, 0.88);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity .45s ease;
+    pointer-events: none;
+}
+.cerc-text b { font-weight: 400; font-size: clamp(0.72rem, calc(var(--cerc) * 0.05), 0.95rem); }
+.cerc-text span { font-size: clamp(0.62rem, calc(var(--cerc) * 0.04), 0.8rem); line-height: 1.55; }
+
+.cerc:focus-visible .cerc-img { box-shadow: 0 0 0 1px var(--text); }
+.cerc:focus-visible .cerc-img,
+.cerc.deschis .cerc-img { transform: scale(1.06); }
+.cerc:focus-visible .cerc-text,
+.cerc.deschis .cerc-text { opacity: 1; }
+@media (hover: hover) {
+    .cerc:hover .cerc-img { transform: scale(1.06); }
+    .cerc:hover .cerc-text { opacity: 1; }
 }
 
-.logo {
-    width: min(60%, 900px);
-    height: auto;
+/* ---------- Controler: picătura mare + 5 cerculețe lichide, în centrul arcului ---------- */
+.scena { position: relative; }
+
+.control {
+    --cy: 160px;                 /* centrul picăturii, măsurat de sus */
+    position: absolute;
+    left: 50%;
+    width: 340px; height: 232px;
+    margin-left: -170px;
+    z-index: 30;
+    pointer-events: none;        /* doar butoanele din interior prind clicuri */
+}
+.filtru { position: absolute; }
+.goo { position: absolute; inset: 0; filter: url(#lichid); }
+
+.blob, .punct, .picatura { position: absolute; left: 50%; top: var(--cy); }
+
+.blob-mare {
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    background: var(--blob);
+    transform: translate(-50%, -50%);
+}
+.blob-mic, .punct {
+    width: 38px; height: 38px;
+    margin: -19px 0 0 -19px;     /* centrate pe punctul de pornire; poziția o dă JavaScript */
+    border-radius: 50%;
+    will-change: transform;
+}
+.blob-mic { background: var(--blob); }
+
+.punct {
+    display: grid; place-items: center;
+    padding: 0; border: 0; background: transparent; cursor: pointer;
+    pointer-events: auto;
+}
+.punct i {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(0, 0, 0, 0.42);
+    transition: background .4s ease, transform .4s ease;
+}
+.punct:hover i { background: var(--text); }
+.punct.activ i { background: var(--text); transform: scale(1.3); }
+
+.picatura {
+    width: 108px; height: 108px;
+    margin: -54px 0 0 -54px;               /* centrat cu margini, nu cu transform */
+    padding: 0; border: 0; border-radius: 50%;
+    overflow: hidden; cursor: pointer;
+    pointer-events: auto;
+    background: var(--contur);
+    clip-path: circle(50% at 50% 50%);
+}
+.picatura img {
+    display: block; width: 100%; height: 100%;
+    object-fit: cover; pointer-events: none;
+    transition: transform .9s cubic-bezier(.2, .8, .2, 1);
+}
+.picatura:hover img { transform: scale(1.08); }   /* poza se apropie, cercul rămâne pe loc */
+
+/* ---------- Pagini interioare (login, coș) ---------- */
+.pagina { padding: clamp(40px, 7vw, 96px) var(--margine) clamp(48px, 8vw, 110px); text-align: center; }
+.pagina-ingusta { max-width: 520px; margin-inline: auto; }
+.titlu-pagina { font-weight: 200; font-size: clamp(2rem, 4.4vw, 3.4rem); letter-spacing: -0.03em; line-height: 1.1; }
+.subtitlu { margin-top: 16px; font-size: 0.9rem; letter-spacing: 0.03em; color: var(--text-estompat); }
+
+.formular { display: grid; gap: 22px; margin-top: 40px; text-align: left; }
+.camp { display: grid; gap: 8px; font-size: 0.8rem; letter-spacing: 0.04em; }
+.camp input {
+    font: inherit; font-size: 1rem; letter-spacing: 0;
+    padding: 10px 0;
+    background: transparent; border: 0;
+    border-bottom: 1px solid var(--contur); border-radius: 0;
+    color: var(--text);
+    transition: border-color .3s ease;
+}
+.camp input:hover { border-bottom-color: rgba(0, 0, 0, .4); }
+.camp input:focus { outline: none; border-bottom-color: var(--text); }
+
+.buton {
+    display: block; width: 100%;
+    padding: 15px 24px;
+    font: inherit; font-size: 0.85rem; letter-spacing: 0.08em; text-align: center;
+    color: #fff; background: var(--text);
+    border: 1px solid var(--text); border-radius: 999px;
+    cursor: pointer;
+    transition: background .3s ease, color .3s ease;
+}
+.buton:hover { background: transparent; color: var(--text); }
+
+.link-mic { font-size: 0.78rem; color: var(--text-estompat); justify-self: end; }
+.link-mic:hover, .subliniat { text-decoration: underline; text-underline-offset: 4px; }
+.formular .link-mic { margin-top: -10px; }
+.nota { margin-top: 28px; font-size: 0.85rem; line-height: 1.6; }
+
+.cos { display: grid; grid-template-columns: 1fr minmax(260px, 340px); gap: clamp(28px, 5vw, 72px); margin-top: 48px; text-align: left; align-items: start; }
+.cos-lista { border-top: 1px solid var(--contur); }
+.cos-rand { display: grid; grid-template-columns: 84px 1fr auto 90px; align-items: center; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--contur); }
+.cos-poza { width: 84px; height: 84px; border-radius: 50%; overflow: hidden; background: var(--contur); }
+.cos-poza img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cos-info { display: grid; gap: 4px; }
+.cos-info b { font-weight: 400; font-size: 1.05rem; }
+.cos-info small { color: var(--text-estompat); font-size: 0.78rem; }
+.cos-cant { display: inline-flex; align-items: center; gap: 4px; font-size: 0.9rem; }
+.cos-cant span { min-width: 22px; text-align: center; }
+.cos-cant button {
+    width: 30px; height: 30px; font: inherit; line-height: 1; color: var(--text);
+    background: transparent; border: 1px solid var(--contur); border-radius: 50%; cursor: pointer;
+    transition: border-color .3s ease, background .3s ease;
+}
+.cos-cant button:hover { border-color: var(--text); background: var(--pagina); }
+.cos-pret { text-align: right; font-size: 0.95rem; }
+.cos-sumar { display: grid; gap: 14px; padding: 28px; border: 1px solid var(--contur); background: rgba(255, 255, 255, .45); }
+.sumar-rand { display: flex; justify-content: space-between; font-size: 0.9rem; }
+.sumar-total { padding-top: 14px; border-top: 1px solid var(--contur); font-size: 1.15rem; }
+.cos-sumar .buton { margin-top: 10px; }
+.cos-sumar .link-mic { justify-self: center; }
+@media (max-width: 820px) { .cos { grid-template-columns: 1fr; } }
+@media (max-width: 520px) {
+    .cos-rand { grid-template-columns: 64px 1fr auto; gap: 14px; }
+    .cos-poza { width: 64px; height: 64px; }
+    .cos-pret { grid-column: 2 / -1; text-align: left; }
 }
 
-/* Rândul cu linii fine și text sau ornament la mijloc */
-.rand-lux {
-    display: flex;
-    align-items: center;
-    gap: clamp(10px, 1.6vw, 24px);
+/* ---------- Subsol ---------- */
+.subsol { border-top: 1px solid var(--contur); padding: clamp(40px, 6vw, 80px) var(--margine) clamp(20px, 3vw, 36px); }
+.subsol-coloane { display: flex; flex-wrap: wrap; gap: 40px clamp(48px, 9vw, 140px); }
+.subsol h2 { margin-bottom: 18px; font-size: 0.78rem; font-weight: 400; letter-spacing: 0.04em; color: var(--text-estompat); }
+.subsol li + li { margin-top: 10px; }
+.subsol li a { font-size: 0.88rem; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .4s ease; padding-bottom: 2px; }
+.subsol li a:hover { background-size: 100% 1px; }
+
+.subsol-jos {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+    margin-top: clamp(48px, 7vw, 96px);
+    padding-top: 28px;
+    border-top: 1px solid var(--contur);
+}
+.subsol-logo img { display: block; height: clamp(84px, 9vw, 120px); width: auto; }
+.drepturi { font-size: 0.75rem; letter-spacing: 0.03em; color: var(--text-estompat); text-align: right; }
+
+/* ---------- Mobil ---------- */
+@media (max-width: 720px) {
+    .meniu { grid-template-columns: repeat(4, 1fr); row-gap: 4px; }
+    .logo { grid-column: 1 / -1; grid-row: 1; padding: 0; }
+    .meniu a:nth-child(1) { grid-column: 1; grid-row: 2; justify-self: start; }
+    .meniu a:nth-child(2) { grid-column: 2; grid-row: 2; }
+    .meniu a:nth-child(4) { grid-column: 3; grid-row: 2; }
+    .meniu a:nth-child(5) { grid-column: 4; grid-row: 2; justify-self: end; }
+    .meniu a:not(.logo) { font-size: 0.74rem; letter-spacing: 0.03em; }
+    .video-banner { aspect-ratio: 4 / 3; }
+    .subsol-jos { flex-direction: column; align-items: flex-start; }
+    .drepturi { text-align: left; }
 }
 
-.linie {
-    display: block;
-    width: clamp(40px, 8vw, 120px);
-    height: 1px;
-    background: rgb(236, 150, 204);
-}
-
-.eticheta {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-weight: 500;
-    font-size: clamp(11px, 1.4vw, 20px);
-    letter-spacing: 0.55em;
-    text-transform: uppercase;
-    color: rgb(236, 150, 204);
-    padding-left: 0.55em;   /* echilibrează spațierea de după ultima literă */
-}
-
-.diamant {
-    width: clamp(8px, 1vw, 14px);
-    height: auto;
-}
-
-.slogan {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-style: italic;
-    font-weight: 400;
-    font-size: clamp(14px, 2vw, 28px);
-    letter-spacing: 0.04em;
-    color: rgb(236, 150, 204);
-    margin: 0;
-    max-width: none;
+@media (prefers-reduced-motion: reduce) {
+    .cerc-img, .cerc-text, .lichid, .meniu a::after, .punct i, .picatura { transition: none; }
+    .motto-titlu.vizibil .lit { animation: none; opacity: 1; filter: none; transform: none; }
 }

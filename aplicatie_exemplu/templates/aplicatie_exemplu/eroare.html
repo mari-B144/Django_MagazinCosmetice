@@ -1,0 +1,11 @@
+{% extends "aplicatie_exemplu/base.html" %}
+
+{% block titlu %}Pagina nu a fost găsită · Maison Belle{% endblock %}
+
+{% block continut %}
+<main class="pagina">
+    <h1 class="titlu-pagina">Pagina nu a fost găsită</h1>
+    <p class="subtitlu">{{ mesaj }}</p>
+    <p style="margin-top: 28px"><a class="buton mic" href="{% url 'produse' %}">Vezi toate produsele</a></p>
+</main>
+{% endblock %}
